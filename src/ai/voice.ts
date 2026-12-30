@@ -88,7 +88,7 @@ export interface SpeakResult {
   reason?: string;
 }
 
-export function speak(text: string, language: 'am' | 'en'): SpeakResult {
+export function speak(text: string, language: 'am' | 'en', onEnd?: () => void): SpeakResult {
   if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance === 'undefined') {
     return { ok: false, reason: 'synthesis-unavailable' };
   }
@@ -100,6 +100,8 @@ export function speak(text: string, language: 'am' | 'en'): SpeakResult {
   const voice = pickSpeechVoice(language);
   if (voice) utterance.voice = voice;
   utterance.rate = 0.95;
+  utterance.onend = () => onEnd?.();
+  utterance.onerror = () => onEnd?.();
   window.speechSynthesis.speak(utterance);
   return {
     ok: true,

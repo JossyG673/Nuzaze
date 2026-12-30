@@ -10,7 +10,7 @@ import { ASSISTANT_DISCLAIMER } from '../data/knowledge';
 import { CATEGORY_BY_ID } from '../data/categories';
 import type { ExamSession } from '../engine/session';
 import { AI_FEATURE_META, type AICitation, type AIStatus } from '../ai/types';
-import { runAI, httpRemoteProvider } from '../ai/routing';
+import { runAI, httpRemoteProvider, configuredEndpoint, isBrowserOnline, isSecureEndpoint } from '../ai/routing';
 import { composeCompanion, type CompanionAnswer } from '../ai/engines/companion';
 import { AIStatusChip, CitationList, ConsentGate } from '../components/ai';
 import { useAI } from '../ai/useAI';
@@ -40,6 +40,12 @@ export function AssistantScreen() {
   const [notice, setNotice] = useState<string | null>(null);
   const [consentNeeded, setConsentNeeded] = useState(!ai.consents.chat);
   const endRef = useRef<HTMLDivElement>(null);
+  const remoteReady =
+    ai.mode !== 'offline' &&
+    ai.externalProcessing &&
+    isBrowserOnline() &&
+    Boolean(configuredEndpoint(ai)) &&
+    isSecureEndpoint(configuredEndpoint(ai));
 
   const history = useMemo(
     () =>
@@ -138,7 +144,7 @@ export function AssistantScreen() {
       </div>
 
       <div className="row wrap" style={{ gap: 6 }}>
-        <AIStatusChip status={ai.mode === 'offline' ? 'offline-local' : ai.externalProcessing ? 'online' : 'offline-local'} />
+        <AIStatusChip status={remoteReady ? 'online' : 'offline-local'} />
         <span className="tag info">{AI_FEATURE_META.chat.nameEn}</span>
       </div>
 
@@ -217,7 +223,7 @@ export function AssistantScreen() {
           placeholder="ጥያቄህን ጻፍ…"
           aria-label="ጥያቄ"
         />
-        <button className="btn primary" type="submit" disabled={!input.trim() || busy} aria-label="ላክ">
+        <button className="btn primary" type="submit" disabled={!input.trim() || busy || !ai.consents.chat} aria-label="ላክ">
           <Icon name="send" size={18} />
         </button>
       </form>
@@ -235,7 +241,7 @@ export function AssistantScreen() {
         >
           <Icon name="trash" size={14} /> ውይይቱን አጥፋ
         </button>
-        <span className="tiny">በመሣሪያ ላይ · ኢንተርኔት አያስፈልግም</span>
+        <span className="tiny">{remoteReady ? 'የመስመር ላይ አገልጋይ ተዘጋጅቷል · በፈቃድህ ብቻ' : 'በመሣሪያ ላይ · ኢንተርኔት አያስፈልግም'}</span>
       </div>
     </div>
   );

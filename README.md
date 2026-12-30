@@ -23,7 +23,7 @@ This repository contains a **working application**, not a mockup. Every button b
 | Bible **text** | ⚠️ not shipped — requires licensed/published text (importer provided) |
 | Prayer collection with approval labels | ✅ working (framework prayers marked pending review) |
 | Local retrieval assistant with citations + safety escalation | ✅ working, tested |
-| **NUZAZE AI** — 7 optional modules (chat, journal, adaptive exam, Bible study, confession draft, voice, routine) | ✅ working on device; 27 AI tests |
+| **NUZAZE AI** — 7 optional modules (chat, journal, adaptive exam, Bible study, confession draft, voice, routine) | ✅ working on device; 28 AI tests |
 | AI Privacy Centre, per-feature consent, deletion, knowledge governance UI | ✅ working |
 | Optional online AI provider | ⛔ not configured — interface + routing shipped, no endpoint/provider key |
 | 5 themes, PIN + WebCrypto encryption, encrypted backup/restore | ✅ working |
@@ -200,7 +200,7 @@ tests/          calendar (15), engine (15), PDF (1), full-app smoke (1)
 
 ```bash
 npm test
-# 61 passing: calendar 15 · engine/analysis 15 · PDF 1 · vault 2 · AI 25 · full app smoke 1
+# 62 passing: calendar 15 · engine/analysis 15 · PDF 1 · vault 2 · AI 28 · full app smoke 1
 ```
 
 The smoke test boots the real app in jsdom, completes onboarding in device-key mode, renders all routes, starts a Ten Commandments examination and records an answer. The PDF test embeds the real Ethiopic TTFs and asserts a multi-page, metadata-bearing PDF.

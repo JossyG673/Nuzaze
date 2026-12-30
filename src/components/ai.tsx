@@ -71,6 +71,16 @@ export function AIReviewNote({ note, safe }: { note?: string; safe?: boolean }) 
 export function ConsentGate({ feature }: { feature: AIFeature }) {
   const { ai, setConsent } = useAI();
   if (ai.consents[feature]) return null;
+  if (!ai.enabled) {
+    return (
+      <Notice tone="warn" icon="eyeOff">
+        <div className="stack" style={{ gap: 8 }}>
+          <span>NUZAZE AI በቅንብር ውስጥ ጠፍቷል። ለመጠቀም በግላዊነት ማዕከል አብራው።</span>
+          <Link className="btn small primary" to="/ai/privacy">ወደ ግላዊነት ማዕከል</Link>
+        </div>
+      </Notice>
+    );
+  }
   return (
     <Notice tone="warn" icon="lock">
       <div className="stack" style={{ gap: 8 }}>

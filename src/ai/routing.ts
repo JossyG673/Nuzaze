@@ -113,6 +113,29 @@ export interface RunAIOptions<T> {
   online?: boolean;
 }
 
+async function safeLocal<T>(options: RunAIOptions<T>): Promise<LocalResult<T> | null> {
+  try {
+    return await options.local();
+  } catch {
+    return null;
+  }
+}
+
+function unavailable<T>(options: RunAIOptions<T>, language: AILanguage): AIOutcome<T> {
+  return {
+    ok: false,
+    feature: options.feature,
+    status: 'unavailable',
+    provider: 'none',
+    citations: [],
+    reason: 'error',
+    notice:
+      language === 'en'
+        ? 'The assistant could not produce a verified answer on this device. Please try again or ask a priest.'
+        : 'አጋዥው በዚህ መሣሪያ ላይ የተረጋገጠ መልስ ማዘጋጀት አልቻለም። እባክህ እንደገና ሞክር ወይም ካህንን ጠይቅ።',
+  };
+}
+
 function localOutcome<T>(
   options: RunAIOptions<T>,
   result: LocalResult<T>,
@@ -210,7 +233,8 @@ export async function runAI<T>(options: RunAIOptions<T>): Promise<AIOutcome<T>> 
         reviewNote: answer.reviewNote,
       };
     } catch {
-      const local = await options.local();
+      const local = await safeLocal(options);
+      if (!local) return unavailable(options, language);
       return localOutcome(
         options,
         local,
@@ -222,7 +246,8 @@ export async function runAI<T>(options: RunAIOptions<T>): Promise<AIOutcome<T>> 
     }
   }
 
-  const local = await options.local();
+  const local = await safeLocal(options);
+  if (!local) return unavailable(options, language);
   if (settings.mode === 'offline') {
     return localOutcome(options, local, 'offline-local');
   }

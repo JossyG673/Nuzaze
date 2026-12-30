@@ -6,6 +6,7 @@ import { AI_GOVERNANCE, knowledgeStats } from '../../ai/knowledge';
 import { useAI } from '../../ai/useAI';
 import { useRecords } from '../../hooks/useRecords';
 import { AIHeaderCards } from '../../components/ai';
+import { configuredEndpoint, isSecureEndpoint } from '../../ai/routing';
 
 export function AiHubScreen() {
   const { ai } = useAI();
@@ -13,6 +14,7 @@ export function AiHubScreen() {
   const stats = knowledgeStats();
   const approvedIds = new Set(localReviews.items.filter((review) => review.review === 'approved').map((review) => review.entryId));
   const approved = AI_GOVERNANCE.filter((item) => item.review === 'approved' || approvedIds.has(item.id)).length;
+  const remoteReady = ai.externalProcessing && Boolean(configuredEndpoint(ai)) && isSecureEndpoint(configuredEndpoint(ai));
 
   return (
     <div className="page">
@@ -31,7 +33,7 @@ export function AiHubScreen() {
         <div className="row wrap" style={{ gap: 6 }}>
           <span className="tag gold">የተመረጡ መዝገቦች {stats.total}</span>
           <span className="tag forest">የተረጋገጡ {approved}</span>
-          <span className="tag brand">{ai.mode === 'offline' ? 'ኦፍላይን' : ai.externalProcessing ? 'ሁለት ሁነታ' : 'በመሣሪያ ላይ'}</span>
+          <span className="tag brand">{ai.mode === 'offline' ? 'ኦፍላይን' : remoteReady ? 'መስመር ላይ ተዘጋጅቷል' : 'በመሣሪያ ላይ'}</span>
         </div>
       </div>
 

@@ -130,9 +130,9 @@ export file says this explicitly.
 
 ## 6. Testing
 
-`npx vitest run` → **61 tests** (was 34 before AI).
+`npx vitest run` → **62 tests** (was 34 before AI).
 
-AI-specific (`tests/ai.test.ts`, 27 tests):
+AI-specific (`tests/ai.test.ts`, 28 tests):
 
 * safety: absolution, condemnation, priest impersonation, scoring, unsafe
   instruction, empty answer, fallback text, citation allow-list;
@@ -169,7 +169,7 @@ AI-specific (`tests/ai.test.ts`, 27 tests):
 ## 8. Release checklist
 
 - [x] `npx tsc --noEmit`
-- [x] `npx vitest run` (61/61)
+- [x] `npx vitest run` (62/62)
 - [x] `npm run build`
 - [x] AI privacy defaults off; non-AI flows untouched
 - [x] No API key in app bundle or settings

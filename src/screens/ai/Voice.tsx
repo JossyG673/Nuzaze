@@ -100,7 +100,10 @@ export function VoiceScreen() {
   }
 
   function play(text: string) {
-    const result = speak(text, ai.language);
+    const result = speak(text, ai.language, () => {
+      setSpeaking(false);
+      setPaused(false);
+    });
     if (!result.ok) {
       showToast('በዚህ መሣሪያ ላይ የድምፅ ንባብ አልተገኘም');
       return;

@@ -44,7 +44,7 @@ export function BibleStudyScreen() {
     <div className="page">
       <div className="page-head">
         <h1>የመጽሐፍ ቅዱስ ጥናት</h1>
-        <p>የተመረጠውን ምዕራፍ ዙሪያ የተረጋገጠ መረጃ፣ የአውድ ማስታወሻና የአንጸባራቂ ጥያቄዎች።</p>
+        <p>የተመረጠውን ምዕራፍ ዙሪያ የተመዘገበ መረጃ፣ የአውድ ማስታወሻና የአንጸባራቂ ጥያቄዎች።</p>
         <p className="en-sub">Bible study · metadata + your imported text only · no invented verses</p>
       </div>
 
@@ -124,7 +124,7 @@ export function BibleStudyScreen() {
           </ul>
 
           <div className="section-box">
-            <strong className="tiny">የተረጋገጠ ጽሑፍ</strong>
+            <strong className="tiny">የተገባ ጽሑፍ / ምንጭ</strong>
             {outcome.data.passage ? (
               <>
                 <div className="quote" style={{ whiteSpace: 'pre-wrap', marginTop: 6 }}>{outcome.data.passage}</div>

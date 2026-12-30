@@ -86,6 +86,19 @@ describe('hybrid routing and consent', () => {
     expect(result.provider).toBe('none');
   });
 
+  it('returns an honest unavailable state when the local engine fails', async () => {
+    const result = await runAI({
+      feature: 'chat',
+      settings: settings(),
+      local: () => {
+        throw new Error('boom');
+      },
+    });
+    expect(result.ok).toBe(false);
+    expect(result.status).toBe('unavailable');
+    expect(result.notice).toContain('ካህን');
+  });
+
   it('refuses to run when AI is disabled globally', async () => {
     const result = await runAI({ feature: 'chat', settings: settings({ enabled: false }), local });
     expect(result.status).toBe('disabled');

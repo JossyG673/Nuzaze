@@ -125,7 +125,7 @@ export const AI_FEATURE_META: Record<
   bible: {
     name: 'መጽሐፍ ቅዱስን በጥልቀት ማጥናት',
     nameEn: 'Bible Study Assistant',
-    description: 'የተመረጠ ምዕራፍ ዙሪያ የተረጋገጠ መረጃና የአንጸባራቂ ጥያቄዎች።',
+    description: 'የተመረጠ ምዕራፍ ዙሪያ የተመዘገበ አውድና የአንጸባራቂ ጥያቄዎች።',
     route: '/ai/bible',
     icon: 'book',
   },
