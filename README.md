@@ -57,7 +57,7 @@ Build facts (commit, minSdk, SHA-256) are recorded in [`docs/apk-build.md`](docs
 | Biometrics | Offered only in device-key mode and only if the WebView supports platform authenticators; the PIN path always works. |
 | Reminders | WebView notification support varies by Android version; the `.ics` calendar export is the reliable alarm path. |
 | Network | The app makes no outbound requests. The `INTERNET` permission is required by the WebView container itself, not used for data transfer. |
-| Updates | Debug builds are signed with an ephemeral CI debug key. Installing a newer APK updates in place; switching to a differently-signed build requires uninstalling (which erases the vault — export an encrypted backup first). |
+| Updates | CI debug builds may use a different debug key per run, so installing a newer APK can require uninstalling the old one (which erases the vault — export an encrypted backup first). Configure your own signing key for stable upgrades. |
 
 ### Build it yourself
 
