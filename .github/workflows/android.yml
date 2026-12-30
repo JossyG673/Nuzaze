@@ -16,7 +16,7 @@ on:
       - '.github/workflows/android.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-${{ github.ref }}
@@ -83,3 +83,20 @@ jobs:
           path: nuzaze-*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish APK as a GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-review-${{ github.run_number }}
+          name: ኑዛዜ · Android review build ${{ github.run_number }}
+          body: |
+            Installable debug build of NUZAZE (ኑዛዜ) for phone review.
+
+            - Commit: ${{ github.sha }}
+            - Built by GitHub Actions on ${{ github.ref_name }}
+            - Android 7.0+ (minSdk 24), target SDK 36
+            - Debug-signed: enable "Install unknown apps" for your browser/file manager.
+            - All spiritual data stays on the device; no account and no server.
+          files: nuzaze-*.apk
+          prerelease: true
+          make_latest: false
