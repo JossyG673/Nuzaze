@@ -93,6 +93,31 @@ jobs:
           fi
           echo "APK verification passed"
 
+      - name: Record APK diagnostics
+        if: always()
+        run: |
+          mkdir -p docs
+          {
+            echo "# Last APK diagnostics"
+            echo
+            echo '```'
+            cat /tmp/badging.txt 2>/dev/null | head -40 || true
+            echo '```'
+            echo
+            echo '```'
+            unzip -l nuzaze-*.apk 2>/dev/null | head -40 || true
+            echo '```'
+          } > docs/apk-badging.md
+          git config user.name "NUZAZE CI"
+          git config user.email "ci@users.noreply.github.com"
+          git add docs/apk-badging.md
+          if git diff --cached --quiet; then
+            echo "diagnostics unchanged"
+          else
+            git commit -m "docs: record APK diagnostics ${GITHUB_RUN_NUMBER} [skip ci]"
+            git push
+          fi
+
       - name: Record build facts
         run: |
           APK="nuzaze-${GITHUB_SHA::7}.apk"
