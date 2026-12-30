@@ -44,7 +44,7 @@ application-label-hy:'ኑዛዜ'
 ```
 
 ```
-Archive:  nuzaze-29ca85c.apk
+Archive:  nuzaze-82f856b.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
 ---------                     -------
