@@ -35,6 +35,32 @@ export default function App() {
   const bootedRef = useRef(false);
 
   useEffect(() => {
+    const onToast = (event: Event) => {
+      const message = (event as CustomEvent<string>).detail;
+      if (typeof message === 'string') useApp.getState().showToast(message);
+    };
+    window.addEventListener('nuzaze:toast', onToast);
+    return () => window.removeEventListener('nuzaze:toast', onToast);
+  }, []);
+
+  // Native shell: lock the vault as soon as the app is backgrounded.
+  useEffect(() => {
+    const capacitor = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+    if (!capacitor?.isNativePlatform?.()) return;
+    let remove: (() => void) | undefined;
+    void (async () => {
+      try {
+        const { App: NativeApp } = await import('@capacitor/app');
+        const handle = await NativeApp.addListener('pause', () => useApp.getState().lock());
+        remove = () => void handle.remove();
+      } catch {
+        /* web build */
+      }
+    })();
+    return () => remove?.();
+  }, []);
+
+  useEffect(() => {
     if (bootedRef.current) return;
     bootedRef.current = true;
     void boot();

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ኑዛዜ</string>
+    <string name="title_activity_main">ኑዛዜ</string>
+    <string name="package_name">et.nuzaze.app</string>
+    <string name="custom_url_scheme">et.nuzaze.app</string>
+</resources>
