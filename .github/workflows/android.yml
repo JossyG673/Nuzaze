@@ -72,10 +72,56 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Collect APK
+      - name: Collect and verify APK
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk "nuzaze-${GITHUB_SHA::7}.apk"
-          ls -lh nuzaze-*.apk
+          APK="nuzaze-${GITHUB_SHA::7}.apk"
+          ls -lh "$APK"
+          AAPT=$(find "${ANDROID_HOME}/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          "$AAPT" dump badging "$APK" > /tmp/badging.txt
+          head -5 /tmp/badging.txt
+          grep -q "package: name='et.nuzaze.app'" /tmp/badging.txt
+          grep -q "sdkVersion:'24'" /tmp/badging.txt
+          unzip -l "$APK" | grep -q "assets/public/index.html"
+          unzip -l "$APK" | grep -q "assets/public/assets/"
+          echo "APK verification passed"
+
+      - name: Record build facts
+        run: |
+          APK="nuzaze-${GITHUB_SHA::7}.apk"
+          SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+          SIZE=$(stat -c%s "$APK")
+          VERSION=$(grep -o "versionName='[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
+          MINSDK=$(grep -o "sdkVersion:'[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
+          TARGET=$(grep -o "targetSdkVersion:'[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
+          mkdir -p docs
+          cat > docs/apk-build.md <<INFO
+          # Last APK build
+
+          Built automatically by GitHub Actions (\`.github/workflows/android.yml\`).
+
+          | Field | Value |
+          | --- | --- |
+          | Commit | \`${GITHUB_SHA}\` |
+          | Run | [#${GITHUB_RUN_NUMBER}](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) |
+          | Package | \`et.nuzaze.app\` |
+          | Version | ${VERSION} |
+          | minSdk / targetSdk | ${MINSDK} / ${TARGET} |
+          | APK size | ${SIZE} bytes |
+          | SHA-256 | \`${SHA}\` |
+          | Download | [Release android-review-${GITHUB_RUN_NUMBER}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/android-review-${GITHUB_RUN_NUMBER}) |
+
+          Debug-signed review build. Android must be allowed to install apps from the browser/file manager.
+          INFO
+          git config user.name "NUZAZE CI"
+          git config user.email "ci@users.noreply.github.com"
+          git add docs/apk-build.md
+          if git diff --cached --quiet; then
+            echo "build facts unchanged"
+          else
+            git commit -m "docs: record APK build ${GITHUB_RUN_NUMBER} [skip ci]"
+            git push
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
