@@ -27,7 +27,13 @@ export function AiKnowledgeScreen() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'pending' | 'approved'>('all');
   const [editing, setEditing] = useState<string | null>(null);
-  const [form, setForm] = useState({ reviewer: '', reviewDate: new Date().toISOString().slice(0, 10), review: 'approved' as 'approved' | 'pending', note: '' });
+  const [form, setForm] = useState({
+    reviewer: '',
+    reviewDate: new Date().toISOString().slice(0, 10),
+    review: 'approved' as 'approved' | 'pending',
+    version: '1.0.0',
+    note: '',
+  });
 
   const merged = useMemo(() => {
     const byEntry = new Map(reviews.items.map((review) => [review.entryId, review]));
@@ -54,6 +60,7 @@ export function AiKnowledgeScreen() {
       reviewer: existing?.reviewer ?? '',
       reviewDate: existing?.reviewDate ?? new Date().toISOString().slice(0, 10),
       review: existing?.review ?? 'approved',
+      version: existing?.version ?? item.version,
       note: existing?.note ?? '',
     });
   }
@@ -71,7 +78,7 @@ export function AiKnowledgeScreen() {
       review: form.review,
       reviewer: form.reviewer.trim(),
       reviewDate: form.reviewDate,
-      version: existing?.version ?? '1.0.0',
+      version: form.version.trim() || existing?.version || '1.0.0',
       note: form.note.trim() || undefined,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
@@ -185,6 +192,14 @@ export function AiKnowledgeScreen() {
                       value={form.reviewDate}
                       onChange={(event) => setForm({ ...form, reviewDate: event.target.value })}
                       aria-label="የግምገማ ቀን"
+                    />
+                    <input
+                      className="input"
+                      style={{ width: 100 }}
+                      value={form.version}
+                      onChange={(event) => setForm({ ...form, version: event.target.value })}
+                      placeholder="ስሪት"
+                      aria-label="የመዝገብ ስሪት"
                     />
                     <select
                       className="input"
