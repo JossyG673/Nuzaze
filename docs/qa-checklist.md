@@ -85,7 +85,14 @@ Automated evidence: `npm test` → **34 passing** (calendar 15, engine/analysis 
 - ✅ Record access is opt-in and category-only; default off.
 - ⛔ Cloud AI not configured (no provider/endpoint, no consent flow shipped).
 
-## J. Platform & performance
+## J. Android APK
+- ✅ CI builds a debug APK on every push (SDK 36, Java 21); `aapt2` verifies package id, minSdk, and that the web assets are packaged.
+- ✅ APK published as a GitHub release asset with recorded SHA-256 (`docs/apk-build.md`).
+- ⚠️ Install/launch on a physical phone needs the reviewer (the sandbox has no Android runtime).
+- ⚠️ Biometrics inside Android WebView varies by device; PIN is the guaranteed path.
+- ⚠️ WebView notifications may not fire; `.ics` export is the reliable reminder route.
+
+## K. Platform & performance
 - ✅ Production build succeeds; PWA manifest + icons valid; service worker caches shell.
 - ⚠️ Install prompt/browser differences (Chrome/Safari) need device testing.
 - ⚠️ Offline after first load needs a device test; smoke test does not simulate SW.
@@ -93,7 +100,7 @@ Automated evidence: `npm test` → **34 passing** (calendar 15, engine/analysis 
 - ⛔ Native Android widgets: projection bridge implemented, native renderer not shipped (spec only).
 - ⛔ Flutter APK (SDK unavailable).
 
-## K. Accessibility & content
+## L. Accessibility & content
 - ⚠️ Manual screen-reader pass recommended; icon buttons have `aria-label`, toggles expose `role="switch"`, modals close on Escape.
 - ⚠️ Contrast check per theme recommended (burgundy is the dark theme).
 - ⛔ Clergy review of all authored theological content is pending; labels are visible in-app.

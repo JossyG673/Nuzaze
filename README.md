@@ -26,14 +26,54 @@ This repository contains a **working application**, not a mockup. Every button b
 | Optional cloud AI | ⛔ not configured — no reviewed endpoint/provider |
 | 5 themes, PIN + WebCrypto encryption, encrypted backup/restore | ✅ working |
 | PWA install + offline shell | ✅ working (production build) |
-| Native Android home-screen widgets | ⛔ native shell not shipped — spec + guarded JS bridge included |
-| Flutter/Dart app | ⛔ not applicable; Flutter SDK unavailable in this environment |
+| Android APK | ✅ CI-built, installable review APK (release assets) |
+| Native Android home-screen widgets | ⛔ widget renderer not shipped — spec + guarded JS bridge included |
+| Flutter/Dart app | ⛔ not applicable; Flutter SDK unavailable — Capacitor Android APK is provided instead |
 
 **Content review:** All authored question text, reflections, glossary entries and teachings are marked **“የካህን ማረጋገጫ ይጠብቃል”** / pending EOTC clergy review. See [`docs/content-review.md`](docs/content-review.md).
 
 ---
 
-## 2. Run it
+## 2. Install the Android app (review build)
+
+A debug-signed APK is built automatically by GitHub Actions and attached to a release:
+
+**→ [Latest review APK](https://github.com/JossyG673/Nuzaze/releases)** (open the newest `Android review build`, download the `.apk`)
+
+1. Open the release link on the phone (Chrome or any browser).
+2. Download `nuzaze-*.apk`.
+3. When Android asks, allow **Install unknown apps** for that browser/file manager.
+4. Install and open **ኑዛዜ**. Choose a PIN or the device-key mode on first launch.
+
+Build facts (commit, minSdk, SHA-256) are recorded in [`docs/apk-build.md`](docs/apk-build.md) after every CI build.
+
+### What changes inside the Android shell
+
+| Area | Behaviour |
+| --- | --- |
+| Storage | Same encrypted vault, inside the app-private WebView storage. OS backups are disabled so it never leaves the device. |
+| PDF / TXT / backup export | Opens Android's share/save sheet (the WebView cannot download blobs directly). |
+| Locking | The vault locks whenever the app is backgrounded. |
+| Biometrics | Offered only in device-key mode and only if the WebView supports platform authenticators; the PIN path always works. |
+| Reminders | WebView notification support varies by Android version; the `.ics` calendar export is the reliable alarm path. |
+| Network | The app makes no outbound requests. The `INTERNET` permission is required by the WebView container itself, not used for data transfer. |
+| Updates | Debug builds are signed with an ephemeral CI debug key. Installing a newer APK updates in place; switching to a differently-signed build requires uninstalling (which erases the vault — export an encrypted backup first). |
+
+### Build it yourself
+
+```bash
+npm ci --legacy-peer-deps
+npm run android:sync          # build web + copy into android/
+npm run android:icons         # regenerate launcher icons/splash (optional)
+cd android && ./gradlew assembleDebug
+# android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Requires JDK 21 and Android SDK 36. The GitHub Actions workflow does exactly this on every push.
+
+---
+
+## 3. Run it
 
 ```bash
 npm install --legacy-peer-deps   # sharp + React 19 peer graph needs the flag
@@ -50,7 +90,7 @@ First launch flow: welcome → name/theme → security (4-digit PIN **or** devic
 
 ---
 
-## 3. The 18-part requirement map
+## 4. The 18-part requirement map
 
 ### Part 1 — Brand
 Burgundy `#5A1A2B`, antique gold `#A9822C`, warm ivory/parchment, forest green `#23463A`; Ethiopian Orthodox geometric motifs in `src/components/Icon.tsx` (`LogoMark`, cross, tent, chalice, scroll); embedded Noto Sans Ethiopic; custom SVG logo in `public/icon.svg` plus generated PNG icons (`npm run icons`).
@@ -124,7 +164,7 @@ See [`docs/qa-checklist.md`](docs/qa-checklist.md) for the full checklist and th
 
 ---
 
-## 4. Architecture
+## 5. Architecture
 
 ```
 src/
@@ -147,14 +187,14 @@ tests/          calendar (15), engine (15), PDF (1), full-app smoke (1)
 
 ---
 
-## 5. Content policy
+## 6. Content policy
 
 - **No fabricated quotations or sayings.** Scripture references are metadata/reference only; no verse text is invented.
 - Authored reflections/teachings are original and labelled as pending clergy review.
 - The assistant only answers from curated entries and cites them.
 - The analysis never labels a person, only a possible area to reflect on.
 
-## 6. Tests
+## 7. Tests
 
 ```bash
 npm test
@@ -163,7 +203,7 @@ npm test
 
 The smoke test boots the real app in jsdom, completes onboarding in device-key mode, renders all routes, starts a Ten Commandments examination and records an answer. The PDF test embeds the real Ethiopic TTFs and asserts a multi-page, metadata-bearing PDF.
 
-## 7. Known limitations (explicit)
+## 8. Known limitations (explicit)
 
 1. **Licensed Bible text is absent.** Use the importer with text you are permitted to use; the reader parses JSON (`{books:[{name,chapters:[{number,verses:[]}]}]}`) or `chapter:verse`-prefixed plain text.
 2. **Prayer and teaching content awaiting EOTC clergy review** — labels are visible in the UI.
@@ -172,9 +212,9 @@ The smoke test boots the real app in jsdom, completes onboarding in device-key m
 5. **Closing the app stops browser notifications.** The `.ics` export is the reliable alarm path; the UI says this.
 6. **Journal attachments are not supported** (text only) to keep the encrypted store simple and fast.
 7. **Ethiopian Orthodox broader canon** (e.g. Jubilees, Enoch) is noted but not modelled book-by-book; the metadata list follows the 66-book canon and flags review.
-8. **No Flutter build.** Flutter SDK was unavailable; this deliverable is installable as a PWA.
+8. **No Flutter build.** Flutter SDK was unavailable. The app ships as a PWA **and** as a Capacitor Android APK; it is not a native Flutter app.
 
-## 8. License / attribution
+## 9. License / attribution
 
 Fonts: Noto Sans Ethiopic (SIL Open Font License 1.1), embedded locally.
 Calendar conversion follows the standard Ethiopian calendar ↔ Julian Day Number algorithms and the Julian Easter computus; the app displays a review note because pastoral calendars should be confirmed against the Church’s annual schedule.
