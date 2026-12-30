@@ -44,7 +44,7 @@ application-label-in:'ኑዛዜ'
 ```
 
 ```
-Archive:  nuzaze-3b933d3.apk
+Archive:  nuzaze-bee98e6.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
 ---------                     -------
