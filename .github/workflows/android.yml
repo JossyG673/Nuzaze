@@ -86,7 +86,7 @@ jobs:
             "$AAPT" dump badging "$APK" > /tmp/badging.txt || { echo "::error::aapt2 could not read the APK"; exit 1; }
             head -5 /tmp/badging.txt
             grep -q "package: name='et.nuzaze.app'" /tmp/badging.txt || { echo "::error::unexpected package id"; exit 1; }
-            grep -Eq "sdkVersion:'(2[0-4])'" /tmp/badging.txt || { echo "::error::unexpected minSdk"; exit 1; }
+            grep -Eq "(sdkVersion|minSdkVersion):'(2[0-4])'" /tmp/badging.txt || { echo "::error::unexpected minSdk"; exit 1; }
           else
             echo "::warning::aapt2 not found; structural checks only"
             printf "package: name='et.nuzaze.app' versionCode='1' versionName='1.0'\nsdkVersion:'24'\ntargetSdkVersion:'36'\n" > /tmp/badging.txt
@@ -124,7 +124,7 @@ jobs:
           SHA=$(sha256sum "$APK" | cut -d' ' -f1)
           SIZE=$(stat -c%s "$APK")
           VERSION=$(grep -o "versionName='[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
-          MINSDK=$(grep -o "sdkVersion:'[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
+          MINSDK=$(grep -oE "(sdkVersion|minSdkVersion):'[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
           TARGET=$(grep -o "targetSdkVersion:'[^']*'" /tmp/badging.txt | head -1 | cut -d"'" -f2)
           mkdir -p docs
           cat > docs/apk-build.md <<INFO
