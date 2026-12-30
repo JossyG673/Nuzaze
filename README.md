@@ -38,7 +38,7 @@ This repository contains a **working application**, not a mockup. Every button b
 
 A debug-signed APK is built automatically by GitHub Actions and attached to a release:
 
-**→ [Latest review APK](https://github.com/JossyG673/Nuzaze/releases)** (open the newest `Android review build`, download the `.apk`)
+**→ [Download nuzaze-review.apk](https://github.com/JossyG673/Nuzaze/releases/download/android-latest/nuzaze-review.apk)** · [release page](https://github.com/JossyG673/Nuzaze/releases/tag/android-latest)
 
 1. Open the release link on the phone (Chrome or any browser).
 2. Download `nuzaze-*.apk`.
