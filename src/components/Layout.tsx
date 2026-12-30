@@ -26,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="brand-title">ኑዛዜ</span>
             <span className="brand-sub">የንስሐና የመንፈሳዊ ሕይወት ዝግጅት</span>
           </div>
-          <button className="header-action" onClick={() => navigate('/assistant')} aria-label="የመንፈሳዊ አጋዥ">
+          <button className="header-action" onClick={() => navigate('/ai')} aria-label="ኑዛዜ AI ማዕከል">
             <Icon name="assistant" size={20} />
           </button>
           <button className="header-action" onClick={() => navigate('/settings')} aria-label="ቅንብሮች">

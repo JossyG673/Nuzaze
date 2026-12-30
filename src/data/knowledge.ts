@@ -23,6 +23,16 @@ export interface KnowledgeEntry {
   sources: KnowledgeSource[];
   review: 'pending' | 'approved';
   suggestPriest: boolean;
+  /** Optional governance metadata used by the AI Knowledge Centre. */
+  category?: string;
+  institution?: string;
+  reference?: string;
+  edition?: string;
+  license?: string;
+  language?: 'am' | 'en';
+  reviewer?: string;
+  reviewDate?: string;
+  version?: string;
 }
 
 export const KNOWLEDGE: KnowledgeEntry[] = [
@@ -352,6 +362,133 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     ],
     review: 'pending',
     suggestPriest: true,
+  },
+  {
+    id: 'k-humility',
+    title: 'ትሕትና ምንድን ነው?',
+    topic: 'pastoral',
+    category: 'ትሕትና',
+    keywords: ['ትሕትና', 'ራስን ማዋረድ', 'ኩራት', 'humility', 'proud'],
+    answer:
+      'ትሕትና ራስን ከመጠን በላይ ከፍ ሳይልና ከመጠን በላይ ሳይወርድ በእውነት መመልከት ነው። ስህተትን መቀበል፣ እርዳታ መጠየቅና ሌሎችን ከራስ በላይ ማየት ይገኙበታል። ትሕትና ራስን መጥላት አይደለም፤ ሰውን ሁሉ በእግዚአብሔር ፊት እኩል ማየት ነው። እርስዎ ራስዎን በመናቅ የሚመጣ ሀዘን ካለ ከካህን ወይም ከጤና ባለሙያ ጋር መነጋገር ይመረጣል።',
+    sources: [
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ትሕትና (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: true,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
+  },
+  {
+    id: 'k-patience',
+    title: 'ትዕግስትን እንዴት ልለማመድ?',
+    topic: 'pastoral',
+    category: 'ትዕግስት',
+    keywords: ['ትዕግስት', 'መጠበቅ', 'ንዴት', 'ቁጣ', 'patience', 'anger'],
+    answer:
+      'ትዕግስት በጸሎትና በትንንሽ ውሳኔዎች የሚያድግ ልማድ ነው። ስሜት ሲነሳ ለማመንጨት ከመቸኮል በፊት ለአጭር ጊዜ መቆም፣ በቀን አንድ ጊዜ የትዕግስት ጸሎት ማድረግና የተቸገረውን ሰው ማስታወስ ይረዳል። ትዕግስት ሁሉንም ግፍ መቀበል ማለት አይደለም፤ ጉዳት ካለ ወደ ተገቢው የድጋፍ አካል መሄድ ይቻላል።',
+    sources: [
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ትዕግስት (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: true,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
+  },
+  {
+    id: 'k-forgiveness',
+    title: 'ይቅርታ ስለ መስጠት',
+    topic: 'pastoral',
+    category: 'ይቅርታ',
+    keywords: ['ይቅርታ', 'ምህረት', 'ቂም', 'forgiveness', 'forgive'],
+    answer:
+      'ይቅርታ ቂምን ለመልቀቅና ሰላምን ለመመለስ የሚደረግ የጸሎትና የልብ ጉዞ ነው። ይቅርታ የተፈጸመውን ጉዳት መካድ አይደለም፤ ደህንነትን መጠበቅ ከይቅርታ ጋር አይቃረንም። የኃጢአት ስርየት ግን በካህን አገልግሎት የሚገኝ ነው፤ እርስዎ ይቅርታ መስጠት ወይም የኃጢአት ስርየት መስጠት አይችሉም።',
+    sources: [
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ይቅርታና ማስታረቅ (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: true,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
+  },
+  {
+    id: 'k-love',
+    title: 'ፍቅር በተግባር',
+    topic: 'pastoral',
+    category: 'ፍቅር',
+    keywords: ['ፍቅር', 'መውደድ', 'ጎረቤት', 'love', 'neighbour'],
+    answer:
+      'ፍቅር ስሜት ብቻ ሳይሆን በተግባር የሚታወቅ ነው፤ ማዳመጥ፣ መርዳት፣ መተሳሰብና ሐቀኝነትን ያካትታል። ራስን መውደድ ከሌሎች መውደድ ጋር አብሮ ይሄዳል፤ ራስን መጉዳት ወይም ጉዳትን መቀበል ፍቅር አይደለም። ስለ ፍቅር ግንኙነት የሚነሱ ጥያቄዎችን ከካህን ማግኘት ይመረጣል።',
+    sources: [
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ፍቅር (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: true,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
+  },
+  {
+    id: 'k-mercy',
+    title: 'ምሕረትን መጠየቅ',
+    topic: 'pastoral',
+    category: 'ምሕረት',
+    keywords: ['ምሕረት', 'ይቅርታ መጠየቅ', 'ተስፋ', 'mercy', 'hope'],
+    answer:
+      'ምሕረትን መጠየቅ ስህተትን አምኖ መቀበልና ወደ መልካም መንገድ መመለስ ነው። ተስፋ መቁረጥ አይገባም፤ ነገር ግን ይህ መተግበሪያ «ተሰርዟል» ወይም «ተቀብለሃል» ብሎ ፍርድ አይሰጥም። ስርየትን በተመለከተ የካህን አገልግሎት ያስፈልጋል።',
+    sources: [
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ምሕረት (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: true,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
+  },
+  {
+    id: 'k-discipline',
+    title: 'የመንፈሳዊ ልማድ እንዴት ይገነባል?',
+    topic: 'prayer',
+    category: 'ልማድ',
+    keywords: ['ልማድ', 'ቀጣይነት', 'የዕለት ጸሎት', 'discipline', 'habit'],
+    answer:
+      'ልማድ በተከታታይነት ይገነባል፤ ትንሽና በቀላሉ የሚቻል እርምጃ መጀመር ይመረጣል። ለምሳሌ በቀን ሦስት ደቂቃ ጸሎት ወይም አንድ አንቀጽ ማንበብ። ቀን ሲያመልጥ ራስን መውቀስ አያስፈልግም፤ በሚቀጥለው ቀን በቀላሉ መጀመር ይቻላል። «የሕይወት እቅድ» ገጽ ይህን ለማደራጀት ይረዳል።',
+    sources: [
+      { label: 'የኑዛዜ የእቅድ መመሪያ', kind: 'app-doc' },
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ቀጣይነት (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: false,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
+  },
+  {
+    id: 'k-gratitude',
+    title: 'ምስጋናን እንዴት ልለማመድ?',
+    topic: 'prayer',
+    category: 'ምስጋና',
+    keywords: ['ምስጋና', 'ማመስገን', 'በረከት', 'gratitude', 'thankful'],
+    answer:
+      'ምስጋና በቀኑ ውስጥ የተቀበልከውን መልካም ነገር በማስታወስ ማመስገን ነው። በዕለቱ መጨረሻ ሦስት ነገሮችን መጻፍ ወይም አጭር የምስጋና ጸሎት ማድረግ ይረዳል። ምስጋና ስለ ችግሮች መዝለል አይደለም፤ ችግር እያለ መልካሙን ማየት ነው።',
+    sources: [
+      { label: 'የቤተክርስቲያን አጠቃላይ ትምህርት — ምስጋና (የካህን ማረጋገጫ ይጠብቃል)', kind: 'church-teaching' },
+    ],
+    review: 'pending',
+    suggestPriest: false,
+    institution: 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን',
+    license: 'NUZAZE authored — pending reviewer sign-off',
+    language: 'am',
+    version: '1.0.0',
   },
 ];
 

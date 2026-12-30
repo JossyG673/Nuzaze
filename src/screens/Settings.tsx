@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { Field, Modal, Notice, Section } from '../components/ui';
 import { THEMES, useApp, useSettings } from '../state/appStore';
@@ -16,7 +17,7 @@ import { storageEstimate } from '../lib/db';
 import { CALENDAR_REVIEW_NOTE, CALENDAR_SOURCE } from '../lib/calendarData';
 import { todayISO } from '../lib/datetime';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 export function SettingsScreen() {
   const settings = useSettings();
@@ -238,14 +239,25 @@ export function SettingsScreen() {
               onChange={(checked) => void updateSettings({ assistantRecordConsent: checked })}
             />
             <div className="divider" />
-            <div className="row-between">
-              <div className="grow">
-                <p style={{ fontSize: '0.88rem', fontWeight: 600 }}>በደመና ላይ የAI አገልግሎት</p>
-                <p className="tiny">
-                  አልተዘጋጀም። የተረጋገጠ የአገልግሎት አቅራቢና የካህን ማጤን ሳይኖር ጥያቄህ ወደ ውጭ አይላክም። አጋዥው ሙሉ በሙሉ በመሣሪያህ ላይ ይሠራል።
-                </p>
+            <div className="stack" style={{ gap: 6 }}>
+              <p style={{ fontSize: '0.88rem', fontWeight: 600 }}>ኑዛዜ AI — አማራጭ</p>
+              <p className="tiny">
+                ሰባት አማራጭ አገልግሎቶች፦ ውይይት፣ የማስታወሻ ትንተና፣ የምርመራ አንጸባራቂ፣ የመጽሐፍ ቅዱስ ጥናት፣ የኑዛዜ ረቂቅ፣ ድምፅና የሕይወት እቅድ። እያንዳንዱ የራሱ ፈቃድ አለው።
+              </p>
+              <div className="row wrap" style={{ gap: 8 }}>
+                <Link className="btn small ghost" to="/ai">
+                  <Icon name="sparkle" size={14} /> AI ማዕከል
+                </Link>
+                <Link className="btn small ghost" to="/ai/privacy">
+                  <Icon name="shield" size={14} /> ግላዊነት
+                </Link>
+                <Link className="btn small ghost" to="/ai/knowledge">
+                  <Icon name="book" size={14} /> የእውቀት ግምገማ
+                </Link>
               </div>
-              <span className="tag">አልተከፈተም</span>
+              <p className="tiny">
+                የመስመር ላይ AI አገልጋይ ካልተዘጋጀ፣ ሁሉም መልሶች በመሣሪያህ ላይ ብቻ ይሠራሉ። የAPI ቁልፍ በመተግበሪያው ውስጥ አይቀመጥም።
+              </p>
             </div>
           </div>
         </div>

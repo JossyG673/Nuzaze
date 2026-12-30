@@ -23,7 +23,9 @@ This repository contains a **working application**, not a mockup. Every button b
 | Bible **text** | ⚠️ not shipped — requires licensed/published text (importer provided) |
 | Prayer collection with approval labels | ✅ working (framework prayers marked pending review) |
 | Local retrieval assistant with citations + safety escalation | ✅ working, tested |
-| Optional cloud AI | ⛔ not configured — no reviewed endpoint/provider |
+| **NUZAZE AI** — 7 optional modules (chat, journal, adaptive exam, Bible study, confession draft, voice, routine) | ✅ working on device; 27 AI tests |
+| AI Privacy Centre, per-feature consent, deletion, knowledge governance UI | ✅ working |
+| Optional online AI provider | ⛔ not configured — interface + routing shipped, no endpoint/provider key |
 | 5 themes, PIN + WebCrypto encryption, encrypted backup/restore | ✅ working |
 | PWA install + offline shell | ✅ working (production build) |
 | Android APK | ✅ CI-built, installable review APK (release assets) |
@@ -131,8 +133,8 @@ Encrypted private entries with date, mood, gratitude, prompts, search, editing, 
 ### Part 9 — Confession preparation
 Report generation from any completed session, editable sections, include-context/include-notes toggles, PDF + TXT export, report history, priest notes CRUD, before-confession checklist, after-confession entries, reconciliation planner with safety notice and status cycling.
 
-### Part 10 — Assistant
-On-device retrieval over curated knowledge (`src/engine/assistant.ts`): cites entries, admits unknown, refuses absolution, escalates self-harm language to human support, never reads private records unless the category-only consent is enabled. Cloud AI is deliberately disabled until a reviewed provider exists.
+### Part 10 — Assistant & NUZAZE AI
+The original retrieval assistant (`src/engine/assistant.ts`) still answers from the curated index with citations, admits unknown questions, refuses absolution and escalates self-harm language. It now sits inside **NUZAZE AI** (`/ai`), which adds seven optional modules: companion chat, journal analyzer, optional exam reflection, Bible study, editable confession draft, device voice, and a routine generator. Every module has its own consent flag in `/ai/privacy`; the non-AI app works with all of them off. The hybrid router only calls a backend when external processing is explicitly enabled *and* an endpoint is configured; otherwise it answers on device and says so. A safety layer rejects absolution, condemnation, priest impersonation, sin/holiness scores and invented citations on both local and remote paths. Knowledge governance (`/ai/knowledge`) exposes 32 entries with institution/reference/edition/version and reviewer sign-off (all currently pending). See [`docs/nuzaze-ai.md`](docs/nuzaze-ai.md).
 
 ### Part 11 — Offline
 All question banks, calendar logic, library content and the assistant run locally. The service worker caches the app shell; IndexedDB holds encrypted records. Core flows work with the network off.
@@ -198,16 +200,18 @@ tests/          calendar (15), engine (15), PDF (1), full-app smoke (1)
 
 ```bash
 npm test
-# 34 passing: calendar 15 · engine/analysis 15 · PDF 1 · vault 2 · full app smoke 1
+# 61 passing: calendar 15 · engine/analysis 15 · PDF 1 · vault 2 · AI 25 · full app smoke 1
 ```
 
 The smoke test boots the real app in jsdom, completes onboarding in device-key mode, renders all routes, starts a Ten Commandments examination and records an answer. The PDF test embeds the real Ethiopic TTFs and asserts a multi-page, metadata-bearing PDF.
+
+9. **NUZAZE AI knowledge is small and unreviewed.** 32 entries, all `review: 'pending'`; there is no EOTC sign-off, no licensed Bible text, no English reviewed corpus, and no vector search. Voice depends on the device's speech engines. Details: [`docs/nuzaze-ai.md`](docs/nuzaze-ai.md).
 
 ## 8. Known limitations (explicit)
 
 1. **Licensed Bible text is absent.** Use the importer with text you are permitted to use; the reader parses JSON (`{books:[{name,chapters:[{number,verses:[]}]}]}`) or `chapter:verse`-prefixed plain text.
 2. **Prayer and teaching content awaiting EOTC clergy review** — labels are visible in the UI.
-3. **Cloud AI is not wired.** `cloudAssistantConsent` exists but no provider is configured; the app remains on-device.
+3. **Online AI is not wired.** The routing interface, privacy consent and backend contract exist, but no provider key, deployed backend or model evaluation was supplied. Every answer therefore comes from the deterministic on-device floor. The app never embeds an API key.
 4. **Native Android widgets are specified, not shipped.** A PWA cannot register App Widgets without a native wrapper.
 5. **Closing the app stops browser notifications.** The `.ics` export is the reliable alarm path; the UI says this.
 6. **Journal attachments are not supported** (text only) to keep the encrypted store simple and fast.

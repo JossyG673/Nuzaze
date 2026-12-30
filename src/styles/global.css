@@ -645,3 +645,118 @@ button { cursor: pointer; }
 
 .label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px; }
 .en-sub { font-size: 0.74rem; color: var(--ink-faint); letter-spacing: 0.01em; margin-top: 2px; }
+
+/* ==========================================================================
+   NUZAZE AI — dashboard, consent and structured answer surfaces
+   ========================================================================== */
+
+.ai-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 20px 18px 16px;
+  color: #fdf6e9;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(169, 130, 44, 0.38), transparent 55%),
+    linear-gradient(155deg, #4a1524 0%, #5a1a2b 45%, #23463a 130%);
+  border: 1px solid rgba(169, 130, 44, 0.45);
+  box-shadow: var(--shadow-md);
+}
+.ai-hero h1 { color: #fdf6e9; font-size: 1.5rem; letter-spacing: 0.02em; }
+.ai-hero-sub { color: rgba(253, 246, 233, 0.78); font-size: 0.84rem; }
+.ai-hero-body { color: rgba(253, 246, 233, 0.86); font-size: 0.86rem; line-height: 1.8; margin: 4px 0 12px; }
+.ai-hero .gold-rule { background: linear-gradient(90deg, var(--gold), transparent); margin: 10px 0; }
+.ai-hero .tag.gold { background: rgba(240, 227, 194, 0.16); color: #f2dfa9; }
+.ai-hero .tag.forest { background: rgba(227, 236, 230, 0.15); color: #d9e8de; }
+.ai-hero .tag.brand { background: rgba(255, 255, 255, 0.14); color: #fdf6e9; }
+.ai-hero-mark {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center; flex: none;
+  background: linear-gradient(150deg, rgba(169, 130, 44, 0.9), rgba(90, 26, 43, 0.6));
+  border: 1px solid rgba(253, 246, 233, 0.28);
+}
+
+.ai-status-strip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.ai-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 3px var(--forest-soft); flex: none; }
+.ai-dot.hybrid { background: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+.ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ai-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 13px 12px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.ai-card:active { transform: scale(0.985); border-color: var(--gold); }
+.ai-card-icon {
+  width: 38px; height: 38px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--surface-3); color: var(--brand);
+}
+.ai-card-icon.on { background: var(--brand); color: var(--brand-ink); }
+.ai-card-body strong { display: block; font-size: 0.86rem; line-height: 1.5; }
+.ai-card-en { display: block; font-size: 0.68rem; color: var(--ink-faint); }
+.ai-card-body p { margin-top: 4px; font-size: 0.74rem; color: var(--ink-soft); line-height: 1.6; }
+.ai-card .tag { align-self: flex-start; margin-top: auto; font-size: 0.65rem; }
+
+.ai-limits { margin: 8px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 5px; }
+.ai-limits li { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.7; }
+
+.citation-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+}
+.section-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.ai-select-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.ai-select-row input { margin-top: 3px; accent-color: var(--brand); flex: none; }
+.ai-select-text { display: block; font-size: 0.82rem; line-height: 1.6; }
+
+.theme-row { padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.theme-row:last-child { border-bottom: 0; }
+
+.voice-row {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.voice-row.user { background: var(--brand-soft); border-color: transparent; }
+
+.routine-row {
+  padding: 10px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+@media (max-width: 380px) {
+  .ai-grid { grid-template-columns: 1fr; }
+}

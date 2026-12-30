@@ -28,6 +28,8 @@ export interface AssistantReply {
   suggestions: string[];
   kind: 'knowledge' | 'safety' | 'unknown' | 'feature';
   reviewNote?: string;
+  /** Curated knowledge entries used to compose the answer (citation validation). */
+  entryIds: string[];
 }
 
 const SAFETY_PATTERN = /ራሴን\s*ልግደል|ራሴን\s*ማጥፋት|ልሞት|መሞት\s*እፈልጋለሁ|suicide|kill myself|self.?harm/i;
@@ -77,6 +79,7 @@ function featureAnswer(query: string): AssistantReply | null {
       answer: `${mode.name}፦ ${mode.description} የሚገመተው ጊዜ ${mode.estimated}። ሁሉም ጥያቄዎች በመሣሪያህ ላይ ይቀመጣሉ፤ ኢንተርኔት አያስፈልግም። በ«ሕሊናዬን መመርመር» ገጽ ላይ መጀመር ትችላለህ።`,
       citations: [{ label: 'የኑዛዜ የምርመራ ዓይነቶች', kind: 'app-doc' }],
       suggestions: ['ለኑዛዜ እንዴት እዘጋጅ?', 'ሐሳብ በራሱ ኃጢአት ነው?'],
+      entryIds: [],
     };
   }
   if (/ጸሎት/.test(normalized) && /(ማዕቀፍ|ቤተ|ዝርዝር|አሳይ)/.test(normalized)) {
@@ -87,6 +90,7 @@ function featureAnswer(query: string): AssistantReply | null {
       answer: `በ«መንፈሳዊ ቤተ-መጻሕፍት» ውስጥ ${PRAYERS.length} የጸሎት ማዕቀፎች፣ ${TEACHINGS.length} ትምህርቶች፣ ${GLOSSARY.length} የቃላት ትርጉሞችና ${READING_PLANS.length} የንባብ እቅዶች አሉ። እያንዳንዱ ግብዓት የማረጋገጫ ሁኔታውን ያሳያል።`,
       citations: [{ label: 'የኑዛዜ መንፈሳዊ ቤተ-መጻሕፍት', kind: 'app-doc' }],
       suggestions: ['ጸሎት እንዴት እጀምር?', 'ያለ ኢንተርኔት ይሠራል?'],
+      entryIds: [],
     };
   }
   return null;
@@ -102,6 +106,7 @@ export function askAssistant(question: string): AssistantReply {
       answer: SAFETY_RESPONSE,
       citations: [{ label: 'የኑዛዜ የደህንነት መመሪያ', kind: 'app-doc' }],
       suggestions: ['ለኑዛዜ እንዴት እዘጋጅ?', 'በጣም ተጨንቂያለሁ'],
+      entryIds: [],
     };
   }
 
@@ -124,6 +129,7 @@ export function askAssistant(question: string): AssistantReply {
         'ይህን ጥያቄ በተመረጠው የትምህርት መዝገብ ውስጥ አላገኘሁትም። ስለዚህ ጉዳይ ከኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ካህን መጠየቅ የተሻለ ነው። በ«መንፈሳዊ ቤተ-መጻሕፍት» ውስጥ መፈለግም ትችላለህ።',
       citations: [],
       suggestions: ['ለኑዛዜ እንዴት እዘጋጅ?', 'የጾም ቀናት እንዴት ይታወቃሉ?', 'መተግበሪያውን እንዴት እጠቀም?'],
+      entryIds: [],
     };
   }
 
@@ -144,6 +150,7 @@ export function askAssistant(question: string): AssistantReply {
       ? ['ለካህን ምን ጥያቄ ላቅርብ?', 'ማስታረቅ እንዴት ይጀመራል?']
       : ['ጸሎት እንዴት እጀምር?', 'ያለ ኢንተርኔት ይሠራል?'],
     reviewNote: primary.review === 'pending' ? 'ይህ መልስ የካህን ማረጋገጫ በመጠባበቅ ላይ ነው።' : undefined,
+    entryIds: [primary.id, ...secondary.map((entry) => entry.id)],
   };
 }
 

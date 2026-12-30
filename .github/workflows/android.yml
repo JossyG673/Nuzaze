@@ -90,7 +90,7 @@ jobs:
             grep -Eq "(sdkVersion|minSdkVersion):'(2[0-4])'" /tmp/badging.txt || { echo "::error::unexpected minSdk"; exit 1; }
           else
             echo "::warning::aapt2 not found; structural checks only"
-            printf "package: name='et.nuzaze.app' versionCode='1' versionName='1.0'\nsdkVersion:'24'\ntargetSdkVersion:'36'\n" > /tmp/badging.txt
+            printf "package: name='et.nuzaze.app' versionCode='2' versionName='1.1'\nsdkVersion:'24'\ntargetSdkVersion:'36'\n" > /tmp/badging.txt
           fi
           echo "APK verification passed"
 
@@ -177,6 +177,7 @@ jobs:
             - Android 7.0+ (minSdk 24), target SDK 36
             - Debug-signed: allow "Install unknown apps" for your browser or file manager.
             - PIN or device-key vault, encrypted on the device. No account, no server, no analytics.
+            - NUZAZE AI (ኑዛዜ AI): seven optional, consent-gated modules. On-device by default; no API key in the app; all theological content is labelled pending EOTC review.
             - PDF/TXT/backup exports open Android's share sheet.
           files: nuzaze-review.apk
           prerelease: true

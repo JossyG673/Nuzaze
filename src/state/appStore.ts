@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { DEFAULT_AI_SETTINGS, type AISettings } from '../ai/types';
 import {
   deleteAllUserData,
   initializeVault,
@@ -70,6 +71,7 @@ export interface Settings {
   cloudAssistantConsent: boolean;
   assistantRecordConsent: boolean;
   fontScale: number;
+  ai: AISettings;
   lastBackupAt?: string;
 }
 
@@ -85,7 +87,22 @@ export const DEFAULT_SETTINGS: Settings = {
   cloudAssistantConsent: false,
   assistantRecordConsent: false,
   fontScale: 1,
+  ai: DEFAULT_AI_SETTINGS,
 };
+
+function mergeSettings(stored: Partial<Settings> | undefined): Settings {
+  if (!stored) return { ...DEFAULT_SETTINGS, widgets: DEFAULT_WIDGETS, ai: DEFAULT_AI_SETTINGS };
+  return {
+    ...DEFAULT_SETTINGS,
+    ...stored,
+    widgets: stored.widgets?.length ? stored.widgets : DEFAULT_WIDGETS,
+    ai: {
+      ...DEFAULT_AI_SETTINGS,
+      ...(stored.ai ?? {}),
+      consents: { ...DEFAULT_AI_SETTINGS.consents, ...(stored.ai?.consents ?? {}) },
+    },
+  };
+}
 
 type LocalPrefs = {
   theme: ThemeId;
@@ -211,7 +228,7 @@ export const useApp = create<AppState>((set, get) => ({
     const settingsRecords = await listRecords<{ id: string } & Settings>('settings');
     const stored = settingsRecords.find((record) => record.id === SETTINGS_RECORD_ID);
     const settings = stored
-      ? { ...DEFAULT_SETTINGS, ...stored, widgets: stored.widgets?.length ? stored.widgets : DEFAULT_WIDGETS }
+      ? mergeSettings(stored)
       : get().settings;
     applyTheme(settings.theme);
     set({ locked: false, settings, vault: { ...get().vault, unlocked: true }, lastActivity: Date.now() });
@@ -224,7 +241,7 @@ export const useApp = create<AppState>((set, get) => ({
     const settingsRecords = await listRecords<{ id: string } & Settings>('settings');
     const stored = settingsRecords.find((record) => record.id === SETTINGS_RECORD_ID);
     const settings = stored
-      ? { ...DEFAULT_SETTINGS, ...stored, widgets: stored.widgets?.length ? stored.widgets : DEFAULT_WIDGETS }
+      ? mergeSettings(stored)
       : get().settings;
     applyTheme(settings.theme);
     set({ locked: false, settings, vault: { ...get().vault, unlocked: true }, lastActivity: Date.now() });
@@ -282,3 +299,4 @@ export const useApp = create<AppState>((set, get) => ({
 export { SETTINGS_RECORD_ID, applyTheme };
 
 export const useSettings = () => useApp((state) => state.settings);
+export { mergeSettings };

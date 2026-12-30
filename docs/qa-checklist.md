@@ -85,6 +85,24 @@ Automated evidence: `npm test` → **34 passing** (calendar 15, engine/analysis 
 - ✅ Record access is opt-in and category-only; default off.
 - ⛔ Cloud AI not configured (no provider/endpoint, no consent flow shipped).
 
+## I-2. NUZAZE AI (optional)
+- ✅ Seven modules reachable from `/ai`; every module has an independent consent flag, all default off.
+- ✅ Non-AI flows (exam, journal, library, planner, records) work with AI consent off.
+- ✅ Safety layer rejects absolution, condemnation, priest impersonation, sin/holiness scores and self-harm instructions (tests).
+- ✅ Citation allow-list drops unknown ids; remote answers with unknown ids fall back locally (tests).
+- ✅ No API key in the app; endpoint is optional and empty by default.
+- ✅ Journal analyzer reads only explicitly selected entries; no auto-scan.
+- ✅ Adaptive exam prompts are optional, never mutate answers or the question bank, and treat YES ≠ sin (tests).
+- ✅ Bible study shows book/chapter/edition/attribution and never invents a passage (tests).
+- ✅ Confession draft requires explicit approval before save/PDF; no automatic sending.
+- ✅ Voice uses device ASR/TTS, shows an editable transcript before send, stores no audio, and offers a text fallback.
+- ✅ Routine generator has no scores/streaks/rankings and can be edited, paused or deleted.
+- ✅ AI data can be deleted from the Privacy Centre; governance decisions can be exported.
+- ⚠️ All 32 knowledge entries are pending EOTC review; the UI shows this on every citation.
+- ⚠️ Voice quality and Amharic TTS availability depend on the device/WebView; needs a device matrix test.
+- ⚠️ Online AI is unconfigured; no provider/backend was supplied, so only the on-device floor is exercised.
+- ⛔ Licensed Amharic Bible text and reviewed English content are not bundled.
+
 ## J. Android APK
 - ✅ CI builds a debug APK on every push (SDK 36, Java 21); `aapt2` verifies package id, minSdk, and that the web assets are packaged.
 - ✅ APK published as a GitHub release asset with recorded SHA-256 (`docs/apk-build.md`).

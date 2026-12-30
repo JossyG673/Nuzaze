@@ -20,6 +20,7 @@ import { FORGOTTEN_MATTER_PROMPTS } from '../engine/analysis';
 import { groupMeta } from '../engine/session';
 import { getRecord, putRecord } from '../lib/vault';
 import { useApp } from '../state/appStore';
+import { ExamAIPanel } from '../components/ExamAIPanel';
 
 
 export function ExamRunnerScreen() {
@@ -394,6 +395,16 @@ export function ExamRunnerScreen() {
           </button>
         </div>
       ) : null}
+
+      <ExamAIPanel
+        question={question}
+        answer={selected}
+        followUps={followUps}
+        onAppendNote={(text) => {
+          setNote((current) => (current ? `${current}\n${text}` : text));
+          setNoteOpen(true);
+        }}
+      />
 
       <div className="row" style={{ gap: 8 }}>
         <button className="btn ghost grow" onClick={() => void handleBack()} disabled={session.currentIndex === 0}>

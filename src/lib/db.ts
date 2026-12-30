@@ -27,7 +27,11 @@ export type CollectionName =
   | 'bibleNotes'
   | 'bibleImports'
   | 'settings'
-  | 'backups';
+  | 'backups'
+  | 'aiChats'
+  | 'aiAnalyses'
+  | 'aiReports'
+  | 'aiReviews';
 
 const DB_NAME = 'nuzaze';
 const DB_VERSION = 1;

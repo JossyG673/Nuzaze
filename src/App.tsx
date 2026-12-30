@@ -14,6 +14,14 @@ import { RecordsScreen } from './screens/Records';
 import { JournalScreen } from './screens/Journal';
 import { AssistantScreen } from './screens/Assistant';
 import { SettingsScreen } from './screens/Settings';
+import { AiHubScreen } from './screens/ai/AiHub';
+import { AiPrivacyScreen } from './screens/ai/AiPrivacy';
+import { AiKnowledgeScreen } from './screens/ai/AiKnowledge';
+import { JournalAnalyzerScreen } from './screens/ai/JournalAnalyzer';
+import { BibleStudyScreen } from './screens/ai/BibleStudy';
+import { ReportDraftScreen } from './screens/ai/ReportDraft';
+import { VoiceScreen } from './screens/ai/Voice';
+import { RoutineScreen } from './screens/ai/Routine';
 import { useApp } from './state/appStore';
 import { publishWidgetProjection } from './lib/widgetBridge';
 import { listRecords } from './lib/vault';
@@ -163,6 +171,14 @@ export default function App() {
         <Route path="/records" element={<RecordsScreen />} />
         <Route path="/journal" element={<JournalScreen />} />
         <Route path="/assistant" element={<AssistantScreen />} />
+        <Route path="/ai" element={<AiHubScreen />} />
+        <Route path="/ai/privacy" element={<AiPrivacyScreen />} />
+        <Route path="/ai/knowledge" element={<AiKnowledgeScreen />} />
+        <Route path="/ai/journal" element={<JournalAnalyzerScreen />} />
+        <Route path="/ai/bible" element={<BibleStudyScreen />} />
+        <Route path="/ai/report" element={<ReportDraftScreen />} />
+        <Route path="/ai/voice" element={<VoiceScreen />} />
+        <Route path="/ai/routine" element={<RoutineScreen />} />
         <Route path="/settings" element={<SettingsScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

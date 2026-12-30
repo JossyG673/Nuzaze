@@ -71,6 +71,11 @@ const ALL_COLLECTIONS: CollectionName[] = [
   'bibleImports',
   'settings',
   'backups',
+  'assistantMessages',
+  'aiChats',
+  'aiAnalyses',
+  'aiReports',
+  'aiReviews',
 ];
 
 let sessionKey: CryptoKey | null = null;

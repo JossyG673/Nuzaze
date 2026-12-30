@@ -326,6 +326,22 @@ export function HomeScreen() {
         </div>
       ) : null}
 
+      <div className="card accent">
+        <div className="row-between">
+          <div className="card-title"><Icon name="sparkle" size={18} className="icon" /> ኑዛዜ AI</div>
+          <span className="tag gold">አማራጭ</span>
+        </div>
+        <p className="tiny" style={{ marginTop: 6 }}>
+          በተመረጠ ትምህርት መዝገብ ላይ የተመሠረተ አጋዥ። ካህን አይደለም፤ ይቅርታ ወይም ፍርድ አይሰጥም። ሁሉም አገልግሎቶች የራሳቸው ፈቃድ አላቸው።
+        </p>
+        <div className="chips" style={{ marginTop: 8 }}>
+          <button className="chip" onClick={() => navigate('/ai')}>AI ማዕከል</button>
+          <button className="chip" onClick={() => navigate('/assistant')}>ውይይት</button>
+          <button className="chip" onClick={() => navigate('/ai/report')}>የኑዛዜ ረቂቅ</button>
+          <button className="chip" onClick={() => navigate('/ai/routine')}>የሕይወት እቅድ</button>
+        </div>
+      </div>
+
       <div className="card flat" style={{ background: 'transparent' }}>
         <p className="tiny">
           {CALENDAR_REVIEW_NOTE} · የትምህርት ይዘት የካህን ማረጋገጫ በመጠባበቅ ላይ ነው።

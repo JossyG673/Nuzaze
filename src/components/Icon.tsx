@@ -7,7 +7,7 @@ export type IconName =
   | 'edit' | 'search' | 'close' | 'arrowLeft' | 'sparkle' | 'warning' | 'info' | 'play'
   | 'refresh' | 'bell' | 'printer' | 'heart' | 'users' | 'coins' | 'phone' | 'chart'
   | 'dots' | 'grip' | 'eye' | 'eyeOff' | 'flame' | 'leaf' | 'moon' | 'sun' | 'list' | 'filter'
-  | 'chevronDown' | 'key' | 'bookmark' | 'send';
+  | 'chevronDown' | 'key' | 'bookmark' | 'send' | 'mic' | 'pause';
 
 const PATHS: Record<IconName, string> = {
   home: 'M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5',
@@ -63,6 +63,8 @@ const PATHS: Record<IconName, string> = {
   key: 'M15 8.5a4.5 4.5 0 1 1-4.4 5.4L3.5 21v-3.5h3V14h3v-1.6',
   bookmark: 'M6.5 3.5h11v17l-5.5-4-5.5 4v-17Z',
   send: 'M21 3 10.5 13.5M21 3l-6.5 18-4-8.5L2 8.5 21 3Z',
+  mic: 'M12 3.5a3 3 0 0 0-3 3V12a3 3 0 0 0 6 0V6.5a3 3 0 0 0-3-3ZM6 11.5a6 6 0 0 0 12 0M12 17.5V21m-3 0h6',
+  pause: 'M8 5v14M16 5v14',
 };
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
