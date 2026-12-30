@@ -114,7 +114,7 @@ Automated evidence: `npm test` → **34 passing** (calendar 15, engine/analysis 
 - ✅ Production build succeeds; PWA manifest + icons valid; service worker caches shell.
 - ⚠️ Install prompt/browser differences (Chrome/Safari) need device testing.
 - ⚠️ Offline after first load needs a device test; smoke test does not simulate SW.
-- ✅ Initial bundle 576 kB raw / 161 kB gzip; the PDF engine (pdf-lib + fontkit, 1.13 MB) is code-split and fetched only on export. Fonts are separate cacheable assets.
+- ✅ Initial bundle 665 kB raw / 186 kB gzip; the PDF engine (pdf-lib + fontkit, 1.13 MB) is code-split and fetched only on export. Fonts are separate cacheable assets.
 - ⛔ Native Android widgets: projection bridge implemented, native renderer not shipped (spec only).
 - ⛔ Flutter APK (SDK unavailable).
 

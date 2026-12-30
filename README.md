@@ -182,7 +182,7 @@ tests/          calendar (15), engine (15), PDF (1), full-app smoke (1)
 ```
 
 - React 19 + TypeScript + Vite, `HashRouter` (static-host and preview friendly).
-- Code-split PDF pipeline: initial JS ≈161 kB gzip; pdf-lib/fontkit load only when exporting.
+- Code-split PDF pipeline: initial JS ≈186 kB gzip; pdf-lib/fontkit load only when exporting.
 - Local-first: WebCrypto → IndexedDB (`records` encrypted, `meta` non-sensitive).
 - Memory fallback keeps preview iframes usable; the UI says so rather than pretending data is persisted.
 - No backend, no runtime CDN, no third-party scripts.

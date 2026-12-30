@@ -15,6 +15,7 @@ export function BibleStudyScreen() {
   const { ai } = useAI();
   const [bookId, setBookId] = useState(BIBLE_BOOKS[18]?.id ?? BIBLE_BOOKS[0].id);
   const [chapter, setChapter] = useState(1);
+  const [verse, setVerse] = useState<number | ''>('');
   const [pastedText, setPastedText] = useState('');
   const [outcome, setOutcome] = useState<AIOutcome<BibleStudy> | null>(null);
   const [busy, setBusy] = useState(false);
@@ -31,6 +32,7 @@ export function BibleStudyScreen() {
         buildBibleStudy({
           bookId,
           chapter,
+          verse: typeof verse === 'number' ? verse : undefined,
           language: ai.language,
           imports: imports.items.map((item) => ({ id: item.id, name: item.name, content: item.content })),
           pastedText,
@@ -91,6 +93,19 @@ export function BibleStudyScreen() {
               }}
             />
           </label>
+          <label className="field" style={{ width: 96 }}>
+            <span className="tiny">ቁጥር (አማራጭ)</span>
+            <input
+              className="input"
+              type="number"
+              min={1}
+              value={verse}
+              onChange={(event) => {
+                setVerse(event.target.value ? Number(event.target.value) : '');
+                setOutcome(null);
+              }}
+            />
+          </label>
         </div>
         <p className="tiny">{book.section} · {book.chapters} ምዕራፍ · {book.testament === 'new' ? 'አዲስ ኪዳን' : book.testament === 'old' ? 'ብሉይ ኪዳን' : 'ዲዮትሮካኖኒካል'}</p>
 
@@ -115,7 +130,7 @@ export function BibleStudyScreen() {
       {outcome?.data ? (
         <div className="card accent">
           <div className="row-between">
-            <div className="card-title">{outcome.data.bookName} {outcome.data.chapter}</div>
+            <div className="card-title">{outcome.data.bookName} {outcome.data.chapter}{outcome.data.verse ? `፥${outcome.data.verse}` : ''}</div>
             <AIStatusChip status={outcome.status} />
           </div>
           <div className="gold-rule" />

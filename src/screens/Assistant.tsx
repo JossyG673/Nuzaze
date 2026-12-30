@@ -96,6 +96,7 @@ export function AssistantScreen() {
     if (!outcome.ok) {
       setConsentNeeded(outcome.status === 'consent-required');
       setNotice(outcome.notice ?? 'አገልግሎቱ አልተገኘም።');
+      setInput(text);
       setBusy(false);
       return;
     }

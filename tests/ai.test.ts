@@ -265,6 +265,10 @@ describe('Bible study assistant', () => {
     expect(result.data?.limitations.join(' ')).toContain('አልተካተተም');
     expect(result.data?.facts.join(' ')).toContain('መዝሙረ ዳዊት');
     expect(result.data?.questions.length).toBeGreaterThan(2);
+    const withVerse = buildBibleStudy({ bookId: 'psa', chapter: 23, verse: 1 });
+    expect(withVerse.data?.verse).toBe(1);
+    expect(withVerse.data?.facts.join(' ')).toContain('ቁጥር 1');
+    expect(withVerse.data?.passage).toBe('');
   });
 
   it('quotes only user-supplied text and labels the edition', () => {

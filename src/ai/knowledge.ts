@@ -26,7 +26,7 @@ export interface AIGovernanceItem {
   suggestPriest: boolean;
 }
 
-const DEFAULT_INSTITUTION = 'ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን';
+const DEFAULT_INSTITUTION = 'NUZAZE — የEOTC ማረጋገጫ ይጠብቃል';
 const DEFAULT_VERSION = '1.0.0';
 
 export const AI_GOVERNANCE: AIGovernanceItem[] = KNOWLEDGE.map((entry) => ({

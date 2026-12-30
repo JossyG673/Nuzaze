@@ -19,6 +19,7 @@ export interface BibleStudy {
   bookId: string;
   bookName: string;
   chapter: number;
+  verse?: number;
   edition: string;
   testament: string;
   facts: string[];
@@ -35,6 +36,7 @@ export interface BibleStudy {
 export interface BibleStudyInput {
   bookId: string;
   chapter: number;
+  verse?: number;
   language?: AILanguage;
   imports?: Array<{ id: string; name: string; content?: string }>;
   /** Explicitly user-pasted passage; treated as user-supplied text. */
@@ -61,6 +63,7 @@ export function buildBibleStudy(input: BibleStudyInput): LocalResult<BibleStudy>
   const language = input.language ?? 'am';
   const book = BIBLE_BOOKS.find((candidate) => candidate.id === input.bookId) ?? BIBLE_BOOKS[0];
   const chapter = Math.min(Math.max(1, Math.round(input.chapter || 1)), book.chapters);
+  const verse = input.verse && input.verse > 0 ? Math.round(input.verse) : undefined;
 
   let passage = (input.pastedText ?? '').trim();
   let edition = language === 'en' ? 'Not bundled — user-supplied text' : 'በመተግበሪያው ውስጥ አልተካተተም';
@@ -102,13 +105,13 @@ export function buildBibleStudy(input: BibleStudyInput): LocalResult<BibleStudy>
     language === 'en'
       ? [
           `Book: ${book.name} (${book.section})`,
-          `Chapter: ${chapter} of ${book.chapters}`,
+          `Chapter: ${chapter} of ${book.chapters}${verse ? `, verse ${verse}` : ''}`,
           `Testament: ${book.testament === 'new' ? 'New' : book.testament === 'old' ? 'Old' : 'Deuterocanonical'}`,
           `Edition / source: ${edition}`,
         ]
       : [
           `መጽሐፍ፦ ${book.name} (${book.section})`,
-          `ምዕራፍ፦ ${chapter} ከ ${book.chapters}`,
+          `ምዕራፍ፦ ${chapter} ከ ${book.chapters}${verse ? ` · ቁጥር ${verse}` : ''}`,
           `ኪዳን፦ ${book.testament === 'new' ? 'አዲስ ኪዳን' : book.testament === 'old' ? 'ብሉይ ኪዳን' : 'ዲዩትሮካኖኒካል'}`,
           `እትም / ምንጭ፦ ${edition}`,
         ];
@@ -138,6 +141,7 @@ export function buildBibleStudy(input: BibleStudyInput): LocalResult<BibleStudy>
       bookId: book.id,
       bookName: book.name,
       chapter,
+      verse,
       edition,
       testament: book.testament,
       facts,
