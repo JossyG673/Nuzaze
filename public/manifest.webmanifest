@@ -1,0 +1,24 @@
+{
+  "name": "ኑዛዜ — NUZAZE",
+  "short_name": "ኑዛዜ",
+  "description": "የንስሐና የመንፈሳዊ ሕይወት ዝግጅት። ሁሉም የግል መረጃዎች በመሣሪያው ላይ ተመስጥረው ይቀመጣሉ።",
+  "lang": "am",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F0E2",
+  "theme_color": "#5A1A2B",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ሕሊናዬን መመርመር", "short_name": "ምርመራ", "url": "/#/exam" },
+    { "name": "የሕይወት እቅድ", "short_name": "እቅድ", "url": "/#/plan" },
+    { "name": "መዝገቦቼ", "short_name": "መዝገብ", "url": "/#/records" }
+  ]
+}
