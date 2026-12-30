@@ -1,10 +1,11 @@
 # Last APK diagnostics
 
 ```
-package: name='et.nuzaze.app' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='et.nuzaze.app' versionCode='2' versionName='1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'24'
 targetSdkVersion:'36'
 uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'
 uses-permission: name='et.nuzaze.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 application-label:'ኑዛዜ'
 application-label-af:'ኑዛዜ'
@@ -40,11 +41,10 @@ application-label-hi:'ኑዛዜ'
 application-label-hr:'ኑዛዜ'
 application-label-hu:'ኑዛዜ'
 application-label-hy:'ኑዛዜ'
-application-label-in:'ኑዛዜ'
 ```
 
 ```
-Archive:  nuzaze-bee98e6.apk
+Archive:  nuzaze-29ca85c.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
 ---------                     -------
