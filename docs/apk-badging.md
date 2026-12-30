@@ -44,7 +44,7 @@ application-label-in:'ኑዛዜ'
 ```
 
 ```
-Archive:  nuzaze-d26a86e.apk
+Archive:  nuzaze-ed52cd7.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
        57  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
