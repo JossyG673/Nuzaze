@@ -75,6 +75,7 @@ jobs:
       - name: Collect and verify APK
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk "nuzaze-${GITHUB_SHA::7}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "nuzaze-review.apk"
           APK="nuzaze-${GITHUB_SHA::7}.apk"
           ls -lh "$APK"
           unzip -l "$APK" | grep -q "assets/public/index.html" || { echo "::error::assets/public/index.html missing from APK"; exit 1; }
@@ -141,7 +142,7 @@ jobs:
           | minSdk / targetSdk | ${MINSDK} / ${TARGET} |
           | APK size | ${SIZE} bytes |
           | SHA-256 | \`${SHA}\` |
-          | Download | [Release android-review-${GITHUB_RUN_NUMBER}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/android-review-${GITHUB_RUN_NUMBER}) |
+          | Download | [nuzaze-review.apk](https://github.com/${GITHUB_REPOSITORY}/releases/download/android-latest/nuzaze-review.apk) |
 
           Debug-signed review build. Android must be allowed to install apps from the browser/file manager.
           INFO
@@ -165,16 +166,17 @@ jobs:
       - name: Publish APK as a GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-review-${{ github.run_number }}
-          name: ኑዛዜ · Android review build ${{ github.run_number }}
+          tag_name: android-latest
+          name: ኑዛዜ · Android review build (latest)
+          overwrite_files: true
           body: |
             Installable debug build of NUZAZE (ኑዛዜ) for phone review.
 
-            - Commit: ${{ github.sha }}
+              - Commit: ${{ github.sha }}
             - Built by GitHub Actions on ${{ github.ref_name }}
             - Android 6.0+ (minSdk from the merged manifest), target SDK 36
             - Debug-signed: enable "Install unknown apps" for your browser/file manager.
             - All spiritual data stays on the device; no account and no server.
-          files: nuzaze-*.apk
+          files: nuzaze-review.apk
           prerelease: true
           make_latest: false
