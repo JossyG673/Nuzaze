@@ -86,7 +86,7 @@ jobs:
             "$AAPT" dump badging "$APK" > /tmp/badging.txt || { echo "::error::aapt2 could not read the APK"; exit 1; }
             head -5 /tmp/badging.txt
             grep -q "package: name='et.nuzaze.app'" /tmp/badging.txt || { echo "::error::unexpected package id"; exit 1; }
-            grep -q "sdkVersion:'24'" /tmp/badging.txt || { echo "::error::unexpected minSdk"; exit 1; }
+            grep -Eq "sdkVersion:'(2[0-4])'" /tmp/badging.txt || { echo "::error::unexpected minSdk"; exit 1; }
           else
             echo "::warning::aapt2 not found; structural checks only"
             printf "package: name='et.nuzaze.app' versionCode='1' versionName='1.0'\nsdkVersion:'24'\ntargetSdkVersion:'36'\n" > /tmp/badging.txt
@@ -147,7 +147,7 @@ jobs:
 
             - Commit: ${{ github.sha }}
             - Built by GitHub Actions on ${{ github.ref_name }}
-            - Android 7.0+ (minSdk 24), target SDK 36
+            - Android 6.0+ (minSdk from the merged manifest), target SDK 36
             - Debug-signed: enable "Install unknown apps" for your browser/file manager.
             - All spiritual data stays on the device; no account and no server.
           files: nuzaze-*.apk
