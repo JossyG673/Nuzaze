@@ -172,11 +172,12 @@ jobs:
           body: |
             Installable debug build of NUZAZE (ኑዛዜ) for phone review.
 
-              - Commit: ${{ github.sha }}
-            - Built by GitHub Actions on ${{ github.ref_name }}
-            - Android 6.0+ (minSdk from the merged manifest), target SDK 36
-            - Debug-signed: enable "Install unknown apps" for your browser/file manager.
-            - All spiritual data stays on the device; no account and no server.
+            - Commit: `${{ github.sha }}`
+            - Built by GitHub Actions on `${{ github.ref_name }}`
+            - Android 7.0+ (minSdk 24), target SDK 36
+            - Debug-signed: allow "Install unknown apps" for your browser or file manager.
+            - PIN or device-key vault, encrypted on the device. No account, no server, no analytics.
+            - PDF/TXT/backup exports open Android's share sheet.
           files: nuzaze-review.apk
           prerelease: true
           make_latest: false
